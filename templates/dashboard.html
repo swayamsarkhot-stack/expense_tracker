@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<p><b>Income:</b> {{ income }} | <b>Expense:</b> {{ expense }} | <b>Balance:</b> {{ balance }}</p>
+<a href="/add">Add Transaction</a> | <a href="/logout">Logout</a>
+<hr>
+<table border="1">
+<tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Type</th></tr>
+{% for t in transactions %}
+<tr>
+  <td>{{ t.date }}</td><td>{{ t.category }}</td><td>{{ t.description }}</td>
+  <td>{{ t.amount }}</td><td>{{ t.type }}</td>
+</tr>
+{% endfor %}
+</table>
+<canvas id="chart" width="400" height="200"></canvas>
+<script src="/static/chart.min.js"></script>
+<script>
+fetch('/chart-data').then(r=>r.json()).then(data=>{
+  new Chart(document.getElementById('chart'),{
+    type:'pie',
+    data:{labels:data.categories, datasets:[{data:data.totals}]}
+  });
+});
+</script>
+{% endblock %}
